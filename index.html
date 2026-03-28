@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Pratibha 💙</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue1: #4facfe;
+      --blue2: #00c6ff;
+      --blue3: #1e3c72;
+      --env-back: #c7dcf8;
+      --env-front: #8fb7f2;
+      --env-flap: #b5cff7;
+      --seal: #2f80ed;
+      --glass: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --white: #ffffff;
+      --yellow: #fff6b0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blue1), var(--blue2), var(--blue3));
+      overflow: hidden;
+      color: var(--white);
+      position: relative;
+    }
+
+    .screen {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .top-text {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+      width: min(92%, 760px);
+      animation: fadeIn 0.9s ease;
+    }
+
+    .top-text h1 {
+      font-size: 2.1rem;
+      margin-bottom: 8px;
+      text-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .top-text p {
+      font-size: 1rem;
+      opacity: 0.96;
+    }
+
+    .envelope-scene {
+      position: relative;
+      width: 380px;
+      height: 270px;
+      cursor: pointer;
+      perspective: 1400px;
+      z-index: 5;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-scene:hover {
+      transform: translateY(-6px);
+    }
+
+    .envelope {
+      position: absolute;
+      inset: 0;
+      filter: drop-shadow(0 24px 35px rgba(0, 0, 0, 0.18));
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: var(--env-back);
+      overflow: hidden;
+    }
+
+    .env-front {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72%;
+      background: var(--env-front);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 14px 14px;
+      z-index: 6;
+    }
+
+    .env-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 60%;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 1s ease;
+      border-radius: 14px 14px 0 0;
+      z-index: 9;
+    }
+
+    .ribbon-v,
+    .ribbon-h {
+      position: absolute;
+      background: linear-gradient(180deg, #fffafb, #ffeef5);
+      z-index: 10;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28);
+    }
+
+    .ribbon-v {
+      width: 26px;
+      height: 100%;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    .ribbon-h {
+      width: 100%;
+      height: 24px;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+    }
+
+    .seal-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 84px;
+      height: 84px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bow {
+      position: absolute;
+      width: 92px;
+      height: 42px;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 13;
+      pointer-events: none;
+    }
+
+    .bow::before,
+    .bow::after {
+      content: "";
+      position: absolute;
+      width: 38px;
+      height: 26px;
+      border: 4px solid #fff9fb;
+      top: 8px;
+      border-radius: 60%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .bow::before {
+      left: 5px;
+      transform: rotate(18deg);
+      border-right-color: transparent;
+    }
+
+    .bow::after {
+      right: 5px;
+      transform: rotate(-18deg);
+      border-left-color: transparent;
+    }
+
+    .seal-heart {
+      width: 36px;
+      height: 36px;
+      background: var(--seal);
+      transform: rotate(45deg);
+      position: relative;
+      box-shadow: 0 10px 18px rgba(47, 128, 237, 0.35);
+      animation: heartbeat 1.4s infinite;
+    }
+
+    .seal-heart::before,
+    .seal-heart::after {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      background: var(--seal);
+      border-radius: 50%;
+    }
+
+    .seal-heart::before {
+      top: -18px;
+      left: 0;
+    }
+
+    .seal-heart::after {
+      top: 0;
+      left: -18px;
+    }
+
+    .mini-letter {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 75%;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 20px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.05rem;
+      text-align: center;
+      padding: 20px;
+      transition: transform 1.05s ease, opacity 0.7s ease;
+    }
+
+    .tap-note {
+      position: absolute;
+      width: 100%;
+      bottom: -52px;
+      text-align: center;
+      font-size: 0.98rem;
+      color: #fff;
+      text-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .birthday-card {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    .birthday-card.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card-box {
+      width: min(92vw, 820px);
+      max-height: 88vh;
+      overflow: auto;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 38px 28px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.18);
+      animation: riseUp 0.95s ease;
+    }
+
+    .card-box::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .card-box::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.35);
+      border-radius: 999px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .card-box h2 {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .name {
+      color: var(--yellow);
+      text-shadow: 0 0 15px rgba(255, 246, 176, 0.65);
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      opacity: 0.96;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .message-box {
+      margin: 22px auto;
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.18);
+      line-height: 1.85;
+      font-size: 1.04rem;
+      text-align: center;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 14px 22px;
+      font-size: 1rem;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+
+    .primary {
+      background: #fff;
+      color: #2f80ed;
+      font-weight: bold;
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .hidden-note {
+      margin-top: 24px;
+      display: none;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.2);
+      animation: popIn 0.6s ease;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 0.96rem;
+      opacity: 0.94;
+      line-height: 1.8;
+    }
+
+    .music-note {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      font-size: 13px;
+      opacity: 0.92;
+      background: rgba(255,255,255,0.16);
+      padding: 10px 14px;
+      border-radius: 999px;
+      z-index: 30;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255,255,255,0.88);
+      font-size: 18px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .opened .env-flap {
+      transform: rotateX(180deg);
+    }
+
+    .opened .mini-letter {
+      transform: translateX(-50%) translateY(-140px);
+      opacity: 0;
+    }
+
+    .hide-envelope {
+      animation: fadeEnvelope 0.9s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeEnvelope {
+      to {
+        opacity: 0;
+        transform: translateY(-40px) scale(0.92);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%, 25%, 50%, 100% { transform: rotate(45deg) scale(1); }
+      30%, 70% { transform: rotate(45deg) scale(1.16); }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .top-text h1 {
+        font-size: 1.7rem;
+      }
+
+      .envelope-scene {
+        width: 330px;
+        height: 235px;
+      }
+
+      .card-box h2 {
+        font-size: 2.25rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-text {
+        top: 18px;
+      }
+
+      .top-text h1 {
+        font-size: 1.45rem;
+      }
+
+      .top-text p {
+        font-size: 0.92rem;
+      }
+
+      .envelope-scene {
+        width: 290px;
+        height: 210px;
+      }
+
+      .mini-letter {
+        font-size: 0.95rem;
+      }
+
+      .card-box {
+        padding: 28px 18px;
+      }
+
+      .card-box h2 {
+        font-size: 1.95rem;
+      }
+
+      .subtitle,
+      .message-box,
+      .hidden-note,
+      .footer {
+        font-size: 0.97rem;
+      }
+
+      .tap-note {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="top-text" id="topText">
+      <h1>A little birthday surprise for you 💌</h1>
+      <p>Tap the envelope to open your letter.</p>
+    </div>
+
+    <div class="envelope-scene" id="envelopeScene" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="mini-letter">
+          For the most beautiful girl in my life 💙
+        </div>
+
+        <div class="env-back"></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+
+        <div class="seal-wrap">
+          <div class="bow"></div>
+          <div class="seal-heart"></div>
+        </div>
+      </div>
+
+      <div class="tap-note">Click the heart seal to open ✨</div>
+    </div>
+  </div>
+
+  <div class="birthday-card" id="birthdayCard">
+    <div class="card-box">
+      <div class="badge">Made with love by Aditya</div>
+
+      <h2>Happy Birthday, <span class="name">Pratibha</span> 🎂</h2>
+
+      <p class="subtitle">
+        Today is all about your smile, your laugh, and the beautiful light you bring into my life.
+      </p>
+
+      <div class="message-box">
+        <p>
+          Dear <strong>Pratibha</strong>,<br><br>
+          On your special day, I just want to remind you how amazing you are.
+          You make ordinary days feel magical, and my life feels warmer, happier,
+          and more meaningful because you are in it. 💕
+        </p>
+      </div>
+
+      <div class="btns">
+        <button class="primary" onclick="showNote()">Open My Secret Message 💌</button>
+        <button class="secondary" onclick="burstHearts()">Send More Love 💖</button>
+      </div>
+
+      <div id="secretNote" class="hidden-note">
+        You are my favorite person, my soft place, and my happiest thought.<br>
+        I hope this year brings you peace, success, endless laughter, and every little thing your heart wishes for.<br><br>
+        I love you more than words can explain.<br>
+        Happy Birthday, my love. ❤️
+      </div>
+
+      <div class="footer">
+        Forever yours,<br>
+        <strong>Aditya</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="music-note">Tip: add your favorite song in the code 🎵</div>
+
+  <script>
+    let opened = false;
+
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+
+      const envelope = document.getElementById("envelopeScene");
+      const card = document.getElementById("birthdayCard");
+      const topText = document.getElementById("topText");
+
+      envelope.classList.add("opened");
+      burstHearts();
+
+      setTimeout(() => {
+        envelope.classList.add("hide-envelope");
+        topText.style.opacity = "0";
+      }, 900);
+
+      setTimeout(() => {
+        card.classList.add("show");
+      }, 1400);
+    }
+
+    function showNote() {
+      const note = document.getElementById("secretNote");
+      note.style.display = "block";
+      burstHearts();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerHTML = ["💖", "💕", "💗", "💘", "💞"].sort(() => 0.5 - Math.random())[0];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 26) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    function burstHearts() {
+      for (let i = 0; i < 28; i++) {
+        setTimeout(createHeart, i * 110);
+      }
+    }
+
+    setInterval(() => {
+      if (opened) createHeart();
+    }, 900);
+  </script>
+</body>
+</html>
